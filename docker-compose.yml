@@ -1,0 +1,19 @@
+# MySQL for local development: `docker compose up -d`
+# Creates the schema and demo data on first start. Reads DB_PASSWORD from .env.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: bilheteira
+      MYSQL_USER: bilheteira
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:
